@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algarve Bound | 2026</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --accent: #fca311;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0f172a;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 95%;
+            max-width: 900px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header {
+            margin-bottom: clamp(20px, 5vh, 50px);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            margin-bottom: 10px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .flight-path {
+            font-size: clamp(0.8rem, 3vw, 1.2rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .flight-path span {
+            color: var(--accent);
+            margin: 0 10px;
+        }
+
+        /* FLEXBOX SETUP: Prevents wrapping */
+        .countdown-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap; /* CRITICAL: Force single line */
+            justify-content: center;
+            align-items: center;
+            gap: clamp(8px, 2vw, 20px);
+            width: 100%;
+        }
+
+        .time-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: clamp(10px, 2vw, 20px);
+            /* Fluid width based on screen size */
+            flex: 1;
+            min-width: 0; 
+            padding: clamp(10px, 3vw, 30px) 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .number {
+            /* Fluid font size for numbers */
+            font-size: clamp(1.5rem, 6vw, 4rem);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .label {
+            /* Fluid font size for labels */
+            font-size: clamp(0.5rem, 1.5vw, 0.85rem);
+            text-transform: uppercase;
+            letter-spacing: clamp(1px, 0.5vw, 2px);
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+        }
+
+        #arrival-message {
+            display: none;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 10vw, 5rem);
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div id="main-content">
+            <div class="header">
+                <p class="flight-path">Montreal <span>✈</span> Algarve</p>
+                <h1>The Voyage Begins</h1>
+            </div>
+
+            <div class="countdown-row" id="countdown">
+                <div class="time-box">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="time-box">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Mins</span>
+                </div>
+                <div class="time-box">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="arrival-message">Boa Viagem! 🇵🇹</div>
+    </div>
+
+    <script>
+        // High-res random background images
+        const backgrounds = [
+          "https://unsplash.com/photos/EdCbC0qm1hc/download?force=true&w=1920",
+          "https://unsplash.com/photos/W9e-zujo6_4/download?force=true&w=1920",
+          "https://unsplash.com/photos/ECOo0F0rlSk/download?force=true&w=1920",
+          "https://unsplash.com/photos/EGSe2e2WPCU/download?force=true&w=1920",
+          "https://unsplash.com/photos/_ejscbAdF7I/download?force=true&w=1920"
+        ];
+
+        document.body.style.backgroundImage = `url('${backgrounds[Math.floor(Math.random() * backgrounds.length)]}')`;
+
+        // Exact Target: July 5, 2026, 20:35 America/Toronto (EDT is UTC-4)
+        const targetDate = new Date("2026-07-05T20:35:00-04:00").getTime();
+
+        const updateTimer = () => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("main-content").style.display = "none";
+                document.getElementById("arrival-message").style.display = "block";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+        };
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
