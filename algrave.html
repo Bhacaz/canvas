@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algarve Bound | 2026</title>
+    <title>Cap sur l'Algarve | 2026</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,35 +52,11 @@
             padding: 20px;
         }
 
-        .header {
-            margin-bottom: clamp(20px, 5vh, 50px);
-        }
-
-        .header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 8vw, 4.5rem);
-            margin-bottom: 10px;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        .flight-path {
-            font-size: clamp(0.8rem, 3vw, 1.2rem);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 300;
-            opacity: 0.9;
-        }
-
-        .flight-path span {
-            color: var(--accent);
-            margin: 0 10px;
-        }
-
-        /* FLEXBOX SETUP: Prevents wrapping */
+        /* FLEXBOX SETUP: Empêche le retour à la ligne */
         .countdown-row {
             display: flex;
             flex-direction: row;
-            flex-wrap: nowrap; /* CRITICAL: Force single line */
+            flex-wrap: nowrap; /* CRITIQUE : forcer une seule ligne */
             justify-content: center;
             align-items: center;
             gap: clamp(8px, 2vw, 20px);
@@ -93,7 +69,7 @@
             -webkit-backdrop-filter: blur(15px);
             border: 1px solid var(--glass-border);
             border-radius: clamp(10px, 2vw, 20px);
-            /* Fluid width based on screen size */
+            /* Largeur fluide selon la taille de l'écran */
             flex: 1;
             min-width: 0; 
             padding: clamp(10px, 3vw, 30px) 5px;
@@ -101,7 +77,7 @@
         }
 
         .number {
-            /* Fluid font size for numbers */
+            /* Taille de police fluide pour les chiffres */
             font-size: clamp(1.5rem, 6vw, 4rem);
             font-weight: 700;
             display: block;
@@ -109,7 +85,7 @@
         }
 
         .label {
-            /* Fluid font size for labels */
+            /* Taille de police fluide pour les étiquettes */
             font-size: clamp(0.5rem, 1.5vw, 0.85rem);
             text-transform: uppercase;
             letter-spacing: clamp(1px, 0.5vw, 2px);
@@ -123,6 +99,82 @@
             font-size: clamp(2rem, 10vw, 5rem);
             color: var(--accent);
         }
+
+        /* ── Arc Indiana Jones ── */
+        .header {
+            margin-bottom: clamp(10px, 2vh, 24px);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 10vw, 5.5rem);
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* ── Arc Indiana Jones ── */
+        .arc-wrapper {
+            margin-bottom: clamp(16px, 4vh, 36px);
+            width: 100%;
+            position: relative;
+        }
+
+        #arc-svg {
+            width: 100%;
+            height: clamp(90px, 18vw, 150px);
+            overflow: visible;
+        }
+
+        /* Portion complétée — tirets rouges, animés */
+        #arc-done {
+            fill: none;
+            stroke: #c0392b;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 7 5;
+            animation: dash-march 5s linear infinite;
+        }
+
+        /* Trajet restant — tirets blancs, animés */
+        #arc-trail {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.92);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 7 5;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.4));
+            animation: dash-march 5s linear infinite;
+        }
+
+        /* Icône avion */
+        #plane-icon {
+            font-size: clamp(20px, 5vw, 32px);
+            fill: #c0392b;
+            filter: drop-shadow(0 0 7px rgba(192,57,43,0.7));
+            transition: opacity 0.4s;
+        }
+
+        /* Points de ville */
+        .city-dot {
+            fill: rgba(255, 255, 255, 0.92);
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.6));
+        }
+
+        /* Étiquettes de ville près des points d'extrémité */
+        .city-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            fill: rgba(255,255,255,0.65);
+        }
+
+        /* Défilement lent sur les tirets */
+        @keyframes dash-march {
+            to { stroke-dashoffset: -22; }
+        }
     </style>
 </head>
 <body>
@@ -131,19 +183,37 @@
 
     <div class="container">
         <div id="main-content">
+            <!-- Titre -->
             <div class="header">
-                <p class="flight-path">Montreal <span>✈</span> Algarve</p>
-                <h1>The Voyage Begins</h1>
+                <h1>Algarve</h1>
+            </div>
+
+            <!-- Arc Indiana Jones -->
+            <div class="arc-wrapper">
+                <svg id="arc-svg" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid meet">
+                    <!-- Portion complétée — tirets rouges -->
+                    <path id="arc-done" d=""/>
+                    <!-- Trajet restant — tirets blancs -->
+                    <path id="arc-trail" d=""/>
+                    <!-- Points de ville -->
+                    <circle class="city-dot" cx="20" cy="80" r="4"/>
+                    <circle class="city-dot" cx="380" cy="80" r="4"/>
+                    <!-- Étiquettes de ville, juste en dessous des points -->
+                    <text class="city-label" x="20" y="97" text-anchor="middle">Montréal</text>
+                    <text class="city-label" x="380" y="97" text-anchor="middle">Faro</text>
+                    <!-- Avion -->
+                    <text id="plane-icon" text-anchor="middle" dominant-baseline="middle">✈</text>
+                </svg>
             </div>
 
             <div class="countdown-row" id="countdown">
                 <div class="time-box">
                     <span class="number" id="days">00</span>
-                    <span class="label">Days</span>
+                    <span class="label">Jours</span>
                 </div>
                 <div class="time-box">
                     <span class="number" id="hours">00</span>
-                    <span class="label">Hours</span>
+                    <span class="label">Heures</span>
                 </div>
                 <div class="time-box">
                     <span class="number" id="minutes">00</span>
@@ -156,11 +226,11 @@
             </div>
         </div>
 
-        <div id="arrival-message">Boa Viagem! 🇵🇹</div>
+        <div id="arrival-message">Bon Voyage ! 🇵🇹</div>
     </div>
 
     <script>
-        // High-res random background images
+        // Images de fond haute résolution aléatoires
         const backgrounds = [
           "https://unsplash.com/photos/EdCbC0qm1hc/download?force=true&w=1920",
           "https://unsplash.com/photos/W9e-zujo6_4/download?force=true&w=1920",
@@ -171,7 +241,7 @@
 
         document.body.style.backgroundImage = `url('${backgrounds[Math.floor(Math.random() * backgrounds.length)]}')`;
 
-        // Exact Target: July 5, 2026, 20:35 America/Toronto (EDT is UTC-4)
+        // Cible exacte : 5 juillet 2026, 20h35 America/Toronto (EDT = UTC-4)
         const targetDate = new Date("2026-07-05T20:35:00-04:00").getTime();
 
         const updateTimer = () => {
@@ -197,6 +267,77 @@
 
         setInterval(updateTimer, 1000);
         updateTimer();
+
+        // ── Arc Indiana Jones ──────────────────────────────────────────────
+        // Fenêtre : 30 jours avant le départ → départ
+        const departureMs = new Date("2026-07-05T20:35:00-04:00").getTime();
+        const windowStart  = departureMs - 30 * 24 * 60 * 60 * 1000; // 30 jours avant
+
+        // Constantes géométriques SVG (correspond au viewBox 0 0 400 100)
+        const X0 = 20,  Y0 = 80;   // MTL  (gauche)
+        const X1 = 380, Y1 = 80;   // Faro (droite)
+        const APEX_Y = 12;          // sommet de l'arc
+
+        // Aides Bézier quadratique
+        // Le point de contrôle est au-dessus du milieu
+        const CX = (X0 + X1) / 2;  // 200
+        const CY = APEX_Y;          // 10
+
+        // Point sur la Bézier quadratique à t ∈ [0,1]
+        function bezierPoint(t) {
+            const mt = 1 - t;
+            return {
+                x: mt * mt * X0 + 2 * mt * t * CX + t * t * X1,
+                y: mt * mt * Y0 + 2 * mt * t * CY + t * t * Y1
+            };
+        }
+
+        // Angle tangent à t (pour la rotation de l'avion)
+        function bezierAngle(t) {
+            const mt = 1 - t;
+            const dx = 2 * mt * (CX - X0) + 2 * t * (X1 - CX);
+            const dy = 2 * mt * (CY - Y0) + 2 * t * (Y1 - CY);
+            return Math.atan2(dy, dx) * 180 / Math.PI;
+        }
+
+        // Construire un chemin Bézier de t=tStart à t=tEnd
+        function buildArcPath(tStart, tEnd, steps = 80) {
+            if (tEnd <= tStart) return `M ${bezierPoint(tStart).x.toFixed(2)} ${bezierPoint(tStart).y.toFixed(2)}`;
+            const pts = [];
+            const n = Math.max(2, Math.round(steps * (tEnd - tStart)));
+            for (let i = 0; i <= n; i++) {
+                const t = tStart + (i / n) * (tEnd - tStart);
+                const p = bezierPoint(t);
+                pts.push(`${i === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`);
+            }
+            return pts.join(' ');
+        }
+
+        function updateArc() {
+            const now = Date.now();
+            let progress = (now - windowStart) / (departureMs - windowStart);
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Portion rouge complétée : MTL → position actuelle
+            document.getElementById('arc-done').setAttribute('d', buildArcPath(0, progress));
+
+            // Tirets blancs : position actuelle → Faro
+            document.getElementById('arc-trail').setAttribute('d', buildArcPath(progress, 1));
+
+            // Position de l'avion à la pointe de la ligne rouge
+            const plane = document.getElementById('plane-icon');
+            const pos   = bezierPoint(progress);
+            const angle = bezierAngle(progress);
+            plane.setAttribute('x', pos.x.toFixed(2));
+            plane.setAttribute('y', pos.y.toFixed(2));
+            plane.setAttribute('transform',
+                `rotate(${angle.toFixed(1)}, ${pos.x.toFixed(2)}, ${pos.y.toFixed(2)})`);
+            plane.style.opacity = progress < 1 ? '1' : '0';
+        }
+
+        // Mettre à jour l'arc chaque seconde (suffisamment fluide ; le CSS dash-march gère le mouvement visuel)
+        setInterval(updateArc, 1000);
+        updateArc();
     </script>
 </body>
 </html>
